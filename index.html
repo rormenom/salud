@@ -85,6 +85,17 @@ td{text-align:right;padding:9px 10px;border-bottom:1px solid #2b2620;font-family
 th:first-child,td:first-child{text-align:left}
 td.c{border-radius:6px}
 .tbl{overflow-x:auto}
+/* pestañas */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;margin:28px -16px 0;padding:12px 16px;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute);padding:10px 18px;border-radius:999px;font-weight:500;font-size:15px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#16120e;border-color:var(--ink)}
+@media (max-width:560px){.tabs{flex-wrap:wrap;overflow:visible}.tabs button{padding:8px 14px;font-size:14px}}
+.tab{display:none}
+.tab.on{display:block}
+.tab .intro{color:var(--mute);font-size:15px;margin-top:10px}
+.tab .finds{margin-top:14px}
 footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:820px){.hero,.grid2{grid-template-columns:1fr}.meta{text-align:left}}
 </style>
@@ -109,34 +120,50 @@ footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(
     <div class="score" id="tiles"></div>
   </section>
 
-  <h2>Lo que dicen los datos<small>Hallazgos calculados sobre todo tu historial. Se recalculan cada semana.</small></h2>
-  <div class="finds" id="finds"></div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-t="movimiento" role="tab">Movimiento</button>
+    <button data-t="sueno" role="tab">Sueño</button>
+    <button data-t="cuerpo" role="tab">Corazón y cuerpo</button>
+    <button data-t="meses" role="tab">Mes a mes</button>
+  </nav>
 
-  <h2>Movimiento<small>Pasos por día y su media móvil de 7 días.</small></h2>
-  <div class="seg" id="rango"><button data-n="30">30 días</button><button data-n="90" class="on">90 días</button><button data-n="365">1 año</button><button data-n="0">Todo</button></div>
-  <div class="panel"><h3>Pasos diarios</h3><div class="sub" id="subPasos"></div><div class="ch"><canvas id="cPasos"></canvas></div></div>
-  <div class="panel"><h3>Calendario del último año</h3><div class="sub">Cada cuadro es un día. Más intenso, más pasos.</div><div class="calwrap"><div class="callab"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div><div class="cal" id="cal"></div></div></div>
-  <div class="grid2">
-    <div class="panel"><h3>Tu semana tipo</h3><div class="sub">Promedio por día de la semana (últimos 6 meses).</div><div class="ch sm"><canvas id="cDow"></canvas></div></div>
-    <div class="panel"><h3>Tu día tipo</h3><div class="sub">% de los pasos por hora y pulso mediano por hora.</div><div class="ch sm"><canvas id="cHora"></canvas></div></div>
-  </div>
+  <section class="tab" id="t-movimiento" role="tabpanel">
+    <p class="intro">Pasos por día y su media móvil de 7 días.</p>
+    <div class="seg rango"><button data-n="30">30 días</button><button data-n="90" class="on">90 días</button><button data-n="365">1 año</button><button data-n="0">Todo</button></div>
+    <div class="panel"><h3>Pasos diarios</h3><div class="sub" id="subPasos"></div><div class="ch"><canvas id="cPasos"></canvas></div></div>
+    <div class="finds" id="f-movimiento"></div>
+    <div class="panel"><h3>Calendario del último año</h3><div class="sub">Cada cuadro es un día. Más intenso, más pasos.</div><div class="calwrap"><div class="callab"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div><div class="cal" id="cal"></div></div></div>
+    <div class="grid2">
+      <div class="panel"><h3>Tu semana tipo</h3><div class="sub">Promedio por día de la semana (últimos 6 meses).</div><div class="ch sm"><canvas id="cDow"></canvas></div></div>
+      <div class="panel"><h3>Tu día tipo</h3><div class="sub">% de los pasos por hora y pulso mediano por hora.</div><div class="ch sm"><canvas id="cHora"></canvas></div></div>
+    </div>
+  </section>
 
-  <h2>Sueño<small>Asignado a la mañana en que despiertas. Meta: 7 h.</small></h2>
-  <div class="panel"><h3>Horas y fases</h3><div class="legend"><span><i style="background:var(--lilac)"></i>Profundo</span><span><i style="background:var(--sky)"></i>REM</span><span><i style="background:#5b5146"></i>Ligero</span><span><i style="background:var(--coral)"></i>Despierto</span></div><div class="ch"><canvas id="cSueno"></canvas></div></div>
-  <div class="grid2">
-    <div class="panel"><h3>Ventana de sueño</h3><div class="sub">Hora de acostarse y de levantarse, noche a noche.</div><div class="ch sm"><canvas id="cVentana"></canvas></div></div>
-    <div class="panel"><h3>Acostarse tarde te cuesta sueño</h3><div class="sub" id="subReg"></div><div class="ch sm"><canvas id="cReg"></canvas></div></div>
-  </div>
+  <section class="tab" id="t-sueno" role="tabpanel">
+    <p class="intro">Cada noche se asigna a la mañana en que despiertas. Meta: 7 h.</p>
+    <div class="seg rango"><button data-n="30">30 días</button><button data-n="90" class="on">90 días</button><button data-n="365">1 año</button><button data-n="0">Todo</button></div>
+    <div class="panel"><h3>Horas y fases</h3><div class="legend"><span><i style="background:var(--lilac)"></i>Profundo</span><span><i style="background:var(--sky)"></i>REM</span><span><i style="background:#5b5146"></i>Ligero</span><span><i style="background:var(--coral)"></i>Despierto</span></div><div class="ch"><canvas id="cSueno"></canvas></div></div>
+    <div class="finds" id="f-sueno"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Ventana de sueño</h3><div class="sub">Hora de acostarse y de levantarse, noche a noche.</div><div class="ch sm"><canvas id="cVentana"></canvas></div></div>
+      <div class="panel"><h3>Acostarse tarde te cuesta sueño</h3><div class="sub" id="subReg"></div><div class="ch sm"><canvas id="cReg"></canvas></div></div>
+    </div>
+  </section>
 
-  <h2>Corazón y cuerpo<small>Pulso en reposo (percentil 5 del día), peso y presión arterial.</small></h2>
-  <div class="grid2">
-    <div class="panel"><h3>Pulso en reposo</h3><div class="sub">Media móvil de 14 días.</div><div class="ch sm"><canvas id="cFc"></canvas></div></div>
-    <div class="panel"><h3>Peso</h3><div class="sub" id="subPeso"></div><div class="ch sm"><canvas id="cPeso"></canvas></div></div>
-  </div>
-  <div class="panel"><h3>Presión arterial</h3><div class="sub">Bandas: normal &lt;120/80 · elevada 120–129 · alta etapa 1 130–139/80–89 · etapa 2 ≥140/90 (guía ACC/AHA).</div><div class="ch sm"><canvas id="cPA"></canvas></div></div>
+  <section class="tab" id="t-cuerpo" role="tabpanel">
+    <p class="intro">Pulso en reposo (percentil 5 del día), peso y presión arterial.</p>
+    <div class="finds" id="f-cuerpo"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Pulso en reposo</h3><div class="sub">Media móvil de 14 días.</div><div class="ch sm"><canvas id="cFc"></canvas></div></div>
+      <div class="panel"><h3>Peso</h3><div class="sub" id="subPeso"></div><div class="ch sm"><canvas id="cPeso"></canvas></div></div>
+    </div>
+    <div class="panel"><h3>Presión arterial</h3><div class="sub">Bandas: normal &lt;120/80 · elevada 120–129 · alta etapa 1 130–139/80–89 · etapa 2 ≥140/90 (guía ACC/AHA).</div><div class="ch sm"><canvas id="cPA"></canvas></div></div>
+  </section>
 
-  <h2>Mes a mes<small>Color: mejor (verde) o peor (rosa) que tu promedio histórico.</small></h2>
-  <div class="panel tbl"><table id="tabla"></table></div>
+  <section class="tab" id="t-meses" role="tabpanel">
+    <p class="intro">Color: mejor (verde) o peor (rosa) que tu promedio histórico.</p>
+    <div class="panel tbl"><table id="tabla"></table></div>
+  </section>
 
   <footer>Fuente: Health Connect (reloj y teléfono). Esto es un resumen personal, no un diagnóstico médico. <a href="#" id="salir" style="color:var(--mute)">Cerrar sesión</a></footer>
 </div>
@@ -227,42 +254,42 @@ function pintar(d){
   // 1. acostarse tarde -> menos sueño
   {const p=pares(H,"acostar","sueno");const r=reg(p.x,p.y);const pend=-r.b*60;
    const temprano=H.filter(x=>x.acostar!=null&&x.acostar<25&&x.sueno!=null), tarde=H.filter(x=>x.acostar!=null&&x.acostar>=26&&x.sueno!=null);
-   F.push({c:C.sky,tag:"Sueño · hora de acostarse",h:`Cada hora que te acuestas más tarde duermes ~${nf(pend)} min menos`,
+   F.push({c:C.sky,t:"sueno",tag:"Sueño · hora de acostarse",h:`Cada hora que te acuestas más tarde duermes ~${nf(pend)} min menos`,
      p:`No recuperas el sueño levantándote más tarde. Las noches en que te acostaste antes de la 1:00 dormiste <b>${hm(avg(temprano,"sueno"))}</b>; las que te acostaste después de las 2:00, <b>${hm(avg(tarde,"sueno"))}</b> (${temprano.length} vs. ${tarde.length} noches, r = ${nf(r.r,2)}).`});
    charts._reg={p,r};}
   // 2. fin de semana / día de la semana
   {const R=H.slice(-182);const por=[0,1,2,3,4,5,6].map(i=>R.filter(x=>(fecha(x.d).getDay()+6)%7===i));
    const ac=por.map(a=>avg(a,"acostar")),pa=por.map(a=>avg(a,"pasos"));
    const iMax=ac.indexOf(Math.max(...ac)),iMin=ac.indexOf(Math.min(...ac)),pMin=pa.indexOf(Math.min(...pa)),pMax=pa.indexOf(Math.max(...pa));
-   F.push({c:C.sun,tag:"Ritmo semanal",h:`Desfase de ${nf((ac[iMax]-ac[iMin])*60)} min entre tu noche más temprana y la más tardía`,
+   F.push({c:C.sun,t:"sueno",tag:"Ritmo semanal",h:`Desfase de ${nf((ac[iMax]-ac[iMin])*60)} min entre tu noche más temprana y la más tardía`,
      p:`El ${DIA[iMin]} te acuestas a las <b>${reloj(ac[iMin])}</b> y el ${DIA[iMax]} a las <b>${reloj(ac[iMax])}</b> (noche que termina ese día). El ${DIA[pMin]} es tu día más quieto (<b>${nf(pa[pMin])}</b> pasos) y el ${DIA[pMax]} el más activo (<b>${nf(pa[pMax])}</b>).`});
    charts._dow={pa,su:por.map(a=>avg(a,"sueno"))};}
   // 3. deuda de sueño 30 días
   {const R=H.slice(-30).filter(x=>x.sueno!=null);const deuda=R.reduce((s,x)=>s+Math.max(0,7-x.sueno),0);const b6=R.filter(x=>x.sueno<6).length;
    const prof=avg(H.slice(-30),"prof"),profH=avg(H.slice(-365,-30),"prof");
-   F.push({c:C.lilac,tag:"Deuda de sueño · 30 días",h:`Te faltaron ${nf(deuda,0)} horas para llegar a 7 h cada noche`,
+   F.push({c:C.lilac,t:"sueno",tag:"Deuda de sueño · 30 días",h:`Te faltaron ${nf(deuda,0)} horas para llegar a 7 h cada noche`,
      p:`${b6} de ${R.length} noches registradas quedaron bajo 6 h. Sueño profundo reciente: <b>${nf(prof)} min</b>/noche vs. <b>${nf(profH)} min</b> en el año anterior${prof<profH*0.85?" — una caída clara":""}.`});}
   // 4. pulso en reposo
   {const f30=avg(H.slice(-30),"fcRep"),fAno=avg(H.slice(-365),"fcRep"),fMin=Math.min(...H.slice(-365).map((x,i,a)=>avg(a.slice(Math.max(0,i-29),i+1),"fcRep")).filter(v=>v!=null));
    const p=pares(H,"sueno","fcRep");const r=reg(p.x,p.y);
-   F.push({c:C.rose,tag:"Corazón",h:`Pulso en reposo: ${nf(f30,1)} lpm en los últimos 30 días`,
+   F.push({c:C.rose,t:"cuerpo",tag:"Corazón",h:`Pulso en reposo: ${nf(f30,1)} lpm en los últimos 30 días`,
      p:`Tu promedio del último año es <b>${nf(fAno,1)} lpm</b> y tu mejor mes llegó a <b>${nf(fMin,1)}</b>. ${f30>fAno+1.5?"Está por sobre tu nivel habitual: suele subir con mal sueño, estrés, alcohol o enfermedad.":"Está dentro de tu rango habitual."} Las noches cortas se asocian a un pulso algo más alto ese día (${nf(-r.b,1)} lpm por hora de sueño menos).`});}
   // 5. pasos
   {const R=H.slice(-90).filter(x=>x.pasos!=null);const k10=R.filter(x=>x.pasos>=10000).length,k5=R.filter(x=>x.pasos<5000).length;
    const ano=avg(H.slice(-365),"pasos"),m30=avg(H.slice(-30),"pasos");
-   F.push({c:C.coral,tag:"Movimiento · 90 días",h:`${Math.round(k10/R.length*100)}% de los días superaste los 10.000 pasos`,
+   F.push({c:C.coral,t:"movimiento",tag:"Movimiento · 90 días",h:`${Math.round(k10/R.length*100)}% de los días superaste los 10.000 pasos`,
      p:`Solo ${k5} días bajo 5.000. Últimos 30 días: <b>${nf(m30)}</b> pasos/día vs. <b>${nf(ano)}</b> de promedio anual (${m30>=ano?"+":""}${nf((m30-ano)/ano*100)}%).`});}
   // 6. peso
   if(d.peso.length>1){const P_=d.peso, u=P_[P_.length-1];const ref=P_.filter(x=>fecha(x.d)<=new Date(fecha(u.d)-180*864e5));const r0=ref.length?ref[ref.length-1]:P_[0];
    const imc=u.kg/d.estatura**2;const dias=Math.round((fecha(u.d)-fecha(r0.d))/864e5);
-   F.push({c:C.mint,tag:"Peso",h:`${nf(u.kg,1)} kg (${fmtF(u.d)}): ${u.kg<=r0.kg?"bajaste":"subiste"} ${nf(Math.abs(u.kg-r0.kg),1)} kg en ${Math.round(dias/30)} meses`,
+   F.push({c:C.mint,t:"cuerpo",tag:"Peso",h:`${nf(u.kg,1)} kg (${fmtF(u.d)}): ${u.kg<=r0.kg?"bajaste":"subiste"} ${nf(Math.abs(u.kg-r0.kg),1)} kg en ${Math.round(dias/30)} meses`,
      p:`IMC ${nf(imc,1)}. Mínimo registrado: <b>${nf(Math.min(...P_.map(x=>x.kg)),1)} kg</b>. Último registro hace ${Math.round((fecha(hoy)-fecha(u.d))/864e5)} días${(fecha(hoy)-fecha(u.d))/864e5>14?" — pésate para mantener la serie al día":""}.`});}
   // 7. presión
   if(d.presion.length){const R=d.presion.slice(-6);const s=mean(R.map(x=>x.sis)),di=mean(R.map(x=>x.dia));
    const cat=s>=140||di>=90?"alta etapa 2":s>=130||di>=80?"alta etapa 1":s>=120?"elevada":"normal";
-   F.push({c:s>=130||di>=80?C.rose:C.mint,tag:"Presión arterial",h:`Promedio de tus últimas ${R.length} mediciones: ${nf(s)}/${nf(di)} mmHg`,
+   F.push({c:s>=130||di>=80?C.rose:C.mint,t:"cuerpo",tag:"Presión arterial",h:`Promedio de tus últimas ${R.length} mediciones: ${nf(s)}/${nf(di)} mmHg`,
      p:`Eso cae en el rango <b>${cat}</b> según la guía ACC/AHA. Última: ${R[R.length-1].sis}/${R[R.length-1].dia} el ${fmtF(R[R.length-1].t.slice(0,10))}. ${s>=130||di>=80?"Vale la pena medir varias veces por semana (en reposo, misma hora) y comentarlo con tu médico.":""}`});}
-  $("#finds").innerHTML=F.map(f=>`<div class="find" style="--c:${f.c}"><span class="tag">${f.tag}</span><h4>${f.h}</h4><p>${f.p}</p></div>`).join("");
+  ["movimiento","sueno","cuerpo"].forEach(t=>{$("#f-"+t).innerHTML=F.filter(f=>f.t===t).map(f=>`<div class="find" style="--c:${f.c}"><span class="tag">${f.tag}</span><h4>${f.h}</h4><p>${f.p}</p></div>`).join("")});
 
   /* --- pasos (con rango) --- */
   const rmPasos=rolling(D.map(x=>x.pasos),7);
@@ -275,7 +302,7 @@ function pintar(d){
       plugins:{tooltip:{callbacks:{title:i=>fmtFY(i[0].label),label:i=>i.datasetIndex?nf(i.raw)+" pasos":"media 7 d: "+nf(i.raw)}}},
       interaction:{mode:"index",intersect:false}},plugins:[linea(10000,C.sun)]});
     sueno(n);}
-  document.querySelectorAll("#rango button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#rango button").forEach(x=>x.classList.remove("on"));b.classList.add("on");pasos(+b.dataset.n)});
+  document.querySelectorAll(".rango button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".rango button").forEach(x=>x.classList.toggle("on",x.dataset.n===b.dataset.n));pasos(+b.dataset.n)});
 
   /* --- calendario --- */
   {const ult=D.slice(-371);const pad=(fecha(ult[0].d).getDay()+6)%7;const mx=1600;
@@ -342,6 +369,18 @@ function pintar(d){
    $("#tabla").innerHTML="<tr><th>Mes</th>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr>"+filas.map(k=>{const a=m[k];const[y,mm]=k.split("-");return`<tr><td>${MES[+mm-1]} ${y}</td>`+cols.map(c=>{const v=avg(a,c[0]);return`<td class="c" style="${color(c,v)}">${v==null?"—":c[4](v)}</td>`}).join("")+"</tr>"}).join("");}
 
   pasos(90);
+  /* --- pestañas --- */
+  const TABS=["movimiento","sueno","cuerpo","meses"];
+  function verTab(t,scroll){if(!TABS.includes(t))t="movimiento";
+    document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    TABS.forEach(x=>$("#t-"+x).classList.toggle("on",x===t));
+    Object.values(charts).forEach(c=>c&&c.resize&&c.resize());
+    if(t==="movimiento")$("#cal").scrollLeft=9999;
+    store.set("salud_tab",t);
+    if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
+    if(scroll){const y=$("#tabs").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y})}}
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>verTab(b.dataset.t,true));
+  verTab(location.hash.slice(1)||store.get("salud_tab")||"movimiento",false);
 }
 function linea(v,col){return{id:"l"+v,afterDatasetsDraw(ch){const{ctx,chartArea:a,scales:{y}}=ch;const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.save();ctx.strokeStyle=col;ctx.setLineDash([5,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.restore()}}}
 </script>
