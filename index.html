@@ -96,6 +96,30 @@ td.c{border-radius:6px}
 .tab.on{display:block}
 .tab .intro{color:var(--mute);font-size:15px;margin-top:10px}
 .tab .finds{margin-top:14px}
+/* recomendaciones */
+.reco{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:14px}
+.reco .k{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.reco h3{font-size:clamp(22px,2.8vw,30px);line-height:1.15;margin:8px 0 10px}
+.reco>p{color:var(--mute);font-size:16px;max-width:780px}
+.reco>p b{color:var(--ink);font-weight:600}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:16px}
+.item{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c,var(--coral));border-radius:14px;padding:16px}
+.item .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--coral))}
+.item h4{font-family:"Fraunces";font-size:19px;line-height:1.2;margin:6px 0;font-weight:600}
+.item p{color:var(--mute);font-size:15px}
+.item .meta-s{margin-top:10px;font-size:14px;color:var(--ink);background:#ffffff0d;border-radius:10px;padding:8px 10px}
+.item .meta-s b{color:var(--c,var(--coral))}
+.seguir{margin-top:16px;display:grid;gap:8px}
+.seguir div{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute)}
+.seguir i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#16120e}
+select{font:inherit;font-size:14px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.vs td:nth-child(2){font-weight:600;color:var(--ink)}
+.vs td{font-family:"Space Grotesk";font-size:14px}
+.vs td.est{font-weight:600}
+.barra{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px;position:relative}
+.barra span{display:block;height:100%;background:var(--mint);border-radius:99px}
+.barra em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.6}
+.nota{color:var(--dim);font-size:13px;margin-top:10px}
 footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:820px){.hero,.grid2{grid-template-columns:1fr}.meta{text-align:left}}
 </style>
@@ -121,11 +145,18 @@ footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(
   </section>
 
   <nav class="tabs" id="tabs" role="tablist">
+    <button data-t="semana" role="tab">Esta semana</button>
     <button data-t="movimiento" role="tab">Movimiento</button>
+    <button data-t="entreno" role="tab">Entrenamiento</button>
     <button data-t="sueno" role="tab">Sueño</button>
     <button data-t="cuerpo" role="tab">Corazón y cuerpo</button>
     <button data-t="meses" role="tab">Mes a mes</button>
   </nav>
+
+  <section class="tab" id="t-semana" role="tabpanel">
+    <div class="reco" id="reco"></div>
+    <div class="panel tbl"><h3>Tu semana frente a lo habitual</h3><div class="sub" id="subVs"></div><table class="vs" id="tablaVs"></table></div>
+  </section>
 
   <section class="tab" id="t-movimiento" role="tabpanel">
     <p class="intro">Pasos por día y su media móvil de 7 días.</p>
@@ -139,6 +170,18 @@ footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(
     </div>
   </section>
 
+  <section class="tab" id="t-entreno" role="tabpanel">
+    <p class="intro">Sesiones que registra Samsung Health (por ahora, solo caminatas): duración, distancia, ritmo y pulso durante la actividad. La OMS recomienda 150 a 300 minutos semanales de actividad moderada.</p>
+    <div class="score" id="tilesEx" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px"></div>
+    <div class="panel"><h3>Minutos por semana</h3><div class="sub">Últimas 26 semanas. Líneas: 150 y 300 min (OMS).</div><div class="ch"><canvas id="cExSem"></canvas></div></div>
+    <div class="finds" id="f-entreno"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Ritmo y pulso en cada caminata</h3><div class="sub">Velocidad media (km/h) y pulso medio de cada sesión, con su tendencia.</div><div class="ch sm"><canvas id="cExRitmo"></canvas></div></div>
+      <div class="panel"><h3>Distancia y energía diarias</h3><div class="sub" id="subKm"></div><div class="ch sm"><canvas id="cKm"></canvas></div></div>
+    </div>
+    <div class="panel tbl"><h3>Últimas sesiones</h3><table id="tablaEx"></table></div>
+  </section>
+
   <section class="tab" id="t-sueno" role="tabpanel">
     <p class="intro">Cada noche se asigna a la mañana en que despiertas. Meta: 7 h.</p>
     <div class="seg rango"><button data-n="30">30 días</button><button data-n="90" class="on">90 días</button><button data-n="365">1 año</button><button data-n="0">Todo</button></div>
@@ -148,6 +191,8 @@ footer{margin-top:60px;color:var(--dim);font-size:13px;border-top:1px solid var(
       <div class="panel"><h3>Ventana de sueño</h3><div class="sub">Hora de acostarse y de levantarse, noche a noche.</div><div class="ch sm"><canvas id="cVentana"></canvas></div></div>
       <div class="panel"><h3>Acostarse tarde te cuesta sueño</h3><div class="sub" id="subReg"></div><div class="ch sm"><canvas id="cReg"></canvas></div></div>
     </div>
+    <div class="panel"><h3>Oxígeno en la sangre durante la noche</h3><div class="sub">Lectura más baja (puntos) y mediana (línea) de cada noche, últimos 180 días. Líneas: 95 % y 90 %.</div><div class="ch sm"><canvas id="cSpo2"></canvas></div>
+      <div class="nota">El reloj mide el oxígeno de forma intermitente y con menos precisión que un oxímetro clínico; sirve para ver tendencias, no para diagnosticar.</div></div>
   </section>
 
   <section class="tab" id="t-cuerpo" role="tabpanel">
@@ -203,6 +248,7 @@ const vals=(a,k)=>a.map(x=>x[k]).filter(v=>v!=null&&!isNaN(v));
 const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const sd=a=>{const m=mean(a);return a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)):null};
 const avg=(a,k)=>mean(vals(a,k));
+const txt=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 function reg(x,y){const n=x.length,mx=mean(x),my=mean(y);let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2}return{b:sxy/sxx,a:my-sxy/sxx*mx,r:sxy/Math.sqrt(sxx*syy),n}}
 function pares(D,kx,ky,lag=0){const x=[],y=[];for(let i=lag;i<D.length;i++){const a=D[i-lag][kx],b=D[i][ky];if(a!=null&&b!=null){x.push(a);y.push(b)}}return{x,y}}
 function rolling(arr,n){return arr.map((_,i)=>{const w=arr.slice(Math.max(0,i-n+1),i+1).filter(v=>v!=null);return w.length>=Math.ceil(n/2)?mean(w):null})}
@@ -368,10 +414,118 @@ function pintar(d){
    const color=(c,v)=>{if(v==null)return"";const[mu,s]=glob[c[0]];if(!s)return"";let z=(v-mu)/s*(c[3]?1:-1);z=Math.max(-1.5,Math.min(1.5,z));const a=(Math.abs(z)/1.5*.45).toFixed(2);return`background:${z>0?`rgba(62,224,168,${a})`:`rgba(255,79,139,${a})`}`};
    $("#tabla").innerHTML="<tr><th>Mes</th>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr>"+filas.map(k=>{const a=m[k];const[y,mm]=k.split("-");return`<tr><td>${MES[+mm-1]} ${y}</td>`+cols.map(c=>{const v=avg(a,c[0]);return`<td class="c" style="${color(c,v)}">${v==null?"—":c[4](v)}</td>`}).join("")+"</tr>"}).join("");}
 
+  /* ======== ESTA SEMANA: recomendaciones ======== */
+  {const R=d.recos||[];
+   const AREA=[["Sueño",C.lilac],["Movimiento",C.coral],["Entrenamiento",C.mint],["Actividad",C.mint],["Corazón",C.rose],["Presión",C.rose],["Peso",C.sun],["Alimentación",C.sun],["Oxígeno",C.sky]];
+   const colArea=a=>{const x=AREA.find(([k])=>(a||"").startsWith(k));return x?x[1]:C.sky};
+   const EST={cumplida:[C.mint,"✓"],parcial:[C.sun,"~"],no:[C.rose,"✗"]};
+   function verReco(i){const r=R[i];
+     if(!r){$("#reco").innerHTML=`<div class="k">Recomendaciones semanales</div><h3>Todavía no hay recomendaciones.</h3><p>Se escriben cada domingo, cuando se actualizan los datos.</p>`;return}
+     const sel=R.length>1?`<select id="selReco" aria-label="Ver otra semana">${R.map((x,j)=>`<option value="${j}"${j===i?" selected":""}>Semana del ${fmtF(x.desde)} al ${fmtFY(x.hasta)}</option>`).reverse().join("")}</select>`:"";
+     const seg=r.seguimiento||[];
+     $("#reco").innerHTML=`<div class="k"><span>Recomendaciones · semana del ${fmtF(r.desde)} al ${fmtF(r.hasta)}</span>${sel}</div>
+       <h3>${txt(r.titulo)}</h3>${r.resumen?`<p>${txt(r.resumen)}</p>`:""}
+       ${seg.length?`<div class="seguir"><div style="color:var(--ink);font-weight:600">Cómo te fue con las metas de la semana anterior</div>${seg.map(x=>{const e=EST[x.estado]||[C.dim,"·"];return`<div><i style="background:${e[0]}">${e[1]}</i><span><b style="color:var(--ink)">${txt(x.meta)}</b>${x.detalle?" — "+txt(x.detalle):""}</span></div>`}).join("")}</div>`:""}
+       <div class="items">${r.items.map(x=>`<div class="item" style="--c:${colArea(x.area)}"><span class="tag">${txt(x.area)}</span><h4>${txt(x.titulo)}</h4><p>${txt(x.texto)}</p>${x.meta?`<div class="meta-s"><b>Meta:</b> ${txt(x.meta)}</div>`:""}</div>`).join("")}</div>
+       <div class="nota">Recomendaciones generales escritas por Claude a partir de tus datos. No reemplazan la opinión de tu médico.</div>`;
+     const s_=$("#selReco");if(s_)s_.onchange=()=>verReco(+s_.value);}
+   verReco(R.length-1);}
+
+  /* ======== ESTA SEMANA: comparación con lo habitual ======== */
+  const EX=(d.ejercicios||[]);
+  const exDe=a=>{const set=new Set(a.map(x=>x.d));return EX.filter(x=>set.has(x.d))};
+  {const bloques=[];for(let j=1;j<=13;j++){const b=fin+1-7*j;if(b-7>=0)bloques.push(D.slice(b-7,b))}
+   const cuart=a=>{const s=a.filter(v=>v!=null&&!isNaN(v)).sort((x,y)=>x-y);if(s.length<6)return null;const p=q=>{const i=(s.length-1)*q,lo=Math.floor(i);return s[lo]+(s[Math.min(lo+1,s.length-1)]-s[lo])*(i-lo)};return[p(.25),p(.75)]};
+   const su=a=>vals(a,"sueno");
+   const M=[
+     ["Pasos por día",a=>avg(a,"pasos"),v=>nf(v),true],
+     ["Días con 10.000 pasos o más",a=>vals(a,"pasos").filter(v=>v>=10000).length,v=>nf(v),true],
+     ["Minutos de caminata",a=>exDe(a).reduce((s,x)=>s+x.min,0),v=>nf(v)+" min",true],
+     ["Sueño por noche",a=>mean(su(a)),hm,true],
+     ["Noches bajo 6 horas",a=>su(a).filter(v=>v<6).length,v=>nf(v),false],
+     ["Noches con registro",a=>su(a).length,v=>nf(v)+" de 7",true],
+     ["Hora de acostarse",a=>avg(a,"acostar"),reloj,false],
+     ["Variación de la hora de acostarse",a=>{const x=vals(a,"acostar");return x.length>2?sd(x)*60:null},v=>"± "+nf(v)+" min",false],
+     ["Sueño profundo",a=>avg(a,"prof"),v=>nf(v)+" min",true],
+     ["Pulso en reposo",a=>avg(a,"fcRep"),v=>nf(v,1)+" lpm",false],
+     ["Oxígeno nocturno (lectura más baja)",a=>avg(a,"spo2Min"),v=>nf(v,1)+" %",true],
+   ];
+   $("#subVs").textContent=`Últimos 7 días completos (${fmtF(S[0].d)} al ${fmtF(S[6].d)}) frente a tus 13 semanas anteriores. "Habitual" es el rango en que cae la mitad central de esas semanas.`;
+   $("#tablaVs").innerHTML="<tr><th>Indicador</th><th>Esta semana</th><th>Habitual</th><th>Estado</th></tr>"+M.map(([lab,f,fmt,sube])=>{
+     const v=f(S),r=cuart(bloques.map(f));let est='<span class="flat">—</span>';
+     if(v!=null&&r){const lo=r[0],hi=r[1];const tol=Math.max(Math.abs(hi-lo)*0.05,Math.abs(hi)*0.002);if(v>=lo-tol&&v<=hi+tol)est='<span class="flat">Dentro de lo habitual</span>';else{const mejor=(v>hi)===sube;est=mejor?'<span class="up">▲ Mejor que lo habitual</span>':'<span class="down">▼ Peor que lo habitual</span>'}}
+     return`<tr><td>${lab}</td><td>${v==null?"—":fmt(v)}</td><td>${r?fmt(r[0])+" – "+fmt(r[1]):"—"}</td><td class="est">${est}</td></tr>`}).join("");}
+
+  /* ======== ENTRENAMIENTO ======== */
+  {const lunes=s=>{const x=fecha(s);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+   const sumar=(s,n)=>{const x=fecha(s);x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+   const ex7=exDe(S), min7=ex7.reduce((s,x)=>s+x.min,0), km7=ex7.reduce((s,x)=>s+(x.km||0),0);
+   const vel=x=>x.km&&x.min>=5?x.km/(x.min/60):null;
+   const fc7=mean(ex7.map(x=>x.fcProm).filter(v=>v)), v7=mean(ex7.map(vel).filter(v=>v));
+   const pct=Math.min(100,min7/300*100);
+   $("#tilesEx").innerHTML=[
+     `<div class="tile"><div class="lab">Minutos · últimos 7 días</div><div class="val">${nf(min7)}<span>min</span></div><div class="barra"><span style="width:${pct}%;background:${min7>=150?C.mint:C.sun}"></span><em style="left:50%"></em></div><div class="dl flat">${min7>=300?"Sobre el máximo recomendado de beneficio (300)":min7>=150?"Cumples la meta de 150 min":"Te faltan "+nf(150-min7)+" min para 150"}</div></div>`,
+     `<div class="tile"><div class="lab">Sesiones</div><div class="val">${ex7.length}</div><div class="dl flat">${nf(km7,1)} km en total</div></div>`,
+     `<div class="tile"><div class="lab">Velocidad media</div><div class="val">${nf(v7,1)}<span>km/h</span></div><div class="dl flat">Caminata enérgica: 5 km/h o más</div></div>`,
+     `<div class="tile"><div class="lab">Pulso al caminar</div><div class="val">${nf(fc7)}<span>lpm</span></div><div class="dl flat">Promedio de las sesiones</div></div>`].join("");
+   // minutos por semana
+   const L0=lunes(hoy);const semanas=[];for(let j=25;j>=0;j--)semanas.push(sumar(L0,-7*j));
+   const porSem=Object.fromEntries(semanas.map(s=>[s,0]));EX.forEach(x=>{const l=lunes(x.d);if(l in porSem)porSem[l]+=x.min});
+   const vs=semanas.map(s=>porSem[s]);
+   mk("cExSem",{type:"bar",data:{labels:semanas,datasets:[{data:vs,backgroundColor:vs.map((v,i)=>i===vs.length-1?C.dim:v>=150?C.mint:v>=75?C.sun:C.coral),borderRadius:6,barPercentage:.8}]},
+     options:{scales:{x:{grid:{display:false},ticks:{maxTicksLimit:9,callback:function(v){return fmtF(this.getLabelForValue(v))}}},y:{grid:{color:"#2a2520"},suggestedMax:320,ticks:{callback:v=>v+" min"}}},
+     plugins:{tooltip:{callbacks:{title:i=>"Semana del "+fmtFY(i[0].label)+(i[0].dataIndex===vs.length-1?" (en curso)":""),label:i=>nf(i.raw)+" min"}}}},plugins:[linea(150,C.sun),linea(300,C.mint)]});
+   // hallazgos
+   const F2=[];
+   {const comp=vs.slice(-13,-1);const ok=comp.filter(v=>v>=150).length;const mej=Math.max(...comp);
+    F2.push({c:C.mint,tag:"Constancia · 12 semanas",h:`${ok} de las últimas 12 semanas llegaste a 150 minutos de caminata`,
+      p:`Promedio: <b>${nf(mean(comp))} min por semana</b>. Tu mejor semana sumó <b>${nf(mej)} min</b>. ${ok>=9?"Es una base muy sólida: el siguiente paso es subir la intensidad, no solo el tiempo.":"Repartir la caminata en 5 o más días ayuda a no perder semanas."}`});}
+   {const H=D.slice(-181,-1);const idx=Object.fromEntries(D.map((x,i)=>[x.d,i]));const con=[],sin=[];
+    H.forEach(x=>{const n=D[idx[x.d]+1];if(!n||n.sueno==null)return;(x.camMin>=30?con:(x.camMin==null||x.camMin<10)?sin:[]).push(n.sueno)});
+    if(con.length>=8&&sin.length>=8){const dif=(mean(con)-mean(sin))*60;
+     F2.push({c:C.lilac,tag:"Caminata y sueño · 180 días",h:dif>=10?`Las noches después de caminar 30 min o más duermes ${nf(dif)} min más`:dif<=-10?`Después de caminar mucho duermes ${nf(-dif)} min menos`:"Caminar más no cambia cuánto duermes",
+       p:`Después de días con 30 min o más de caminata: <b>${hm(mean(con))}</b> (${con.length} noches). Después de días con poca o ninguna: <b>${hm(mean(sin))}</b> (${sin.length} noches). Es una asociación, no prueba causa.`})}}
+   {const desde=sumar(hoy,-60),medio=sumar(hoy,-180);const rec=EX.filter(x=>x.d>=desde),ant=EX.filter(x=>x.d<desde&&x.d>=medio);
+    const vr=mean(rec.map(vel).filter(v=>v)),va=mean(ant.map(vel).filter(v=>v)),fr=mean(rec.map(x=>x.fcProm).filter(v=>v)),fa=mean(ant.map(x=>x.fcProm).filter(v=>v));
+    if(vr&&va&&fr&&fa){const ef=(vr/fr)/(va/fa)-1;
+     F2.push({c:C.sky,tag:"Condición física",h:ef>0.03?"Caminas igual o más rápido con menos esfuerzo del corazón":ef<-0.03?"Tu pulso sube más que antes para el mismo ritmo":"Ritmo y pulso al caminar estables",
+       p:`Últimos 60 días: <b>${nf(vr,1)} km/h</b> con pulso medio de <b>${nf(fr)} lpm</b>. Los 4 meses anteriores: ${nf(va,1)} km/h con ${nf(fa)} lpm. Menos pulso para la misma velocidad indica mejor condición.`})}}
+   $("#f-entreno").innerHTML=F2.map(f=>`<div class="find" style="--c:${f.c}"><span class="tag">${f.tag}</span><h4>${f.h}</h4><p>${f.p}</p></div>`).join("");
+   // ritmo y pulso
+   const W=EX.filter(x=>x.d>=sumar(hoy,-180)&&vel(x));const rv=rolling(W.map(vel),25),rf=rolling(W.map(x=>x.fcProm),25);
+   mk("cExRitmo",{data:{labels:W.map(x=>x.d),datasets:[
+     {type:"scatter",data:W.map(vel),backgroundColor:"#3ee0a855",pointRadius:2.5,yAxisID:"y"},
+     {type:"line",data:rv,borderColor:C.mint,borderWidth:3,tension:.4,yAxisID:"y"},
+     {type:"scatter",data:W.map(x=>x.fcProm),backgroundColor:"#ff4f8b44",pointRadius:2.5,yAxisID:"y2"},
+     {type:"line",data:rf,borderColor:C.rose,borderWidth:3,tension:.4,yAxisID:"y2"}]},
+     options:{scales:{x:{type:"category",grid:{display:false},ticks:{maxTicksLimit:6,callback:function(v){const d=fecha(this.getLabelForValue(v));return d.getDate()+" "+MES[d.getMonth()]}}},y:{grid:{color:"#2a2520"},ticks:{color:C.mint,callback:v=>v+" km/h"}},y2:{position:"right",grid:{display:false},ticks:{color:C.rose,callback:v=>v+" lpm"}}},
+     plugins:{tooltip:{callbacks:{title:i=>fmtFY(i[0].label),label:i=>i.datasetIndex<2?nf(i.raw,1)+" km/h":nf(i.raw)+" lpm"}}}}});
+   // distancia y energía diarias
+   const K=D.filter(x=>x.km!=null||x.kcalAct!=null).slice(-90);
+   if(K.length){$("#subKm").textContent=`Teléfono, desde ${fmtFY(K[0].d)}. Promedio: ${nf(avg(K,"km"),1)} km y ${nf(avg(K,"kcalAct"))} kcal activas por día.`;
+    mk("cKm",{data:{labels:K.map(x=>x.d),datasets:[{type:"bar",data:K.map(x=>x.km),backgroundColor:"#5ec8f299",borderRadius:3,yAxisID:"y"},{type:"line",data:rolling(K.map(x=>x.kcalAct),7),borderColor:C.sun,borderWidth:2.5,tension:.4,yAxisID:"y2"}]},
+      options:{scales:{x:{grid:{display:false},ticks:{maxTicksLimit:6,callback:function(v){return fmtF(this.getLabelForValue(v))}}},y:{grid:{color:"#2a2520"},ticks:{color:C.sky,callback:v=>v+" km"}},y2:{position:"right",grid:{display:false},ticks:{color:C.sun,callback:v=>nf(v)+" kcal"}}},
+      plugins:{tooltip:{mode:"index",intersect:false,callbacks:{title:i=>fmtFY(i[0].label),label:i=>i.datasetIndex?"kcal activas (media 7 d): "+nf(i.raw):nf(i.raw,1)+" km"}}}}})}
+   else $("#subKm").textContent="Sin datos de distancia diaria.";
+   // tabla
+   $("#tablaEx").innerHTML="<tr><th>Día</th><th>Inicio</th><th>Tipo</th><th>Duración</th><th>Distancia</th><th>Velocidad</th><th>Pulso medio</th><th>Pulso máx.</th><th>kcal</th></tr>"+
+     EX.slice(-12).reverse().map(x=>`<tr><td>${fmtFY(x.d)}</td><td>${x.ini}</td><td>${x.tipo}</td><td>${nf(x.min)} min</td><td>${x.km?nf(x.km,2)+" km":"—"}</td><td>${vel(x)?nf(vel(x),1)+" km/h":"—"}</td><td>${x.fcProm?x.fcProm+" lpm":"—"}</td><td>${x.fcMax?x.fcMax+" lpm":"—"}</td><td>${x.kcal?nf(x.kcal):"—"}</td></tr>`).join("");}
+
+  /* ======== OXÍGENO NOCTURNO ======== */
+  {const w=D.slice(-181,-1);
+   mk("cSpo2",{data:{labels:w.map(x=>x.d),datasets:[
+     {type:"scatter",data:w.map(x=>x.spo2Min),backgroundColor:w.map(x=>x.spo2Min!=null&&x.spo2Min<90?C.rose:"#5ec8f2aa"),pointRadius:3},
+     {type:"line",data:rolling(w.map(x=>x.spo2Med),7),borderColor:C.sky,borderWidth:2.5,tension:.4,spanGaps:true}]},
+     options:{scales:{x:{type:"category",grid:{display:false},ticks:{maxTicksLimit:6,callback:function(v){return fmtF(this.getLabelForValue(v))}}},y:{min:82,max:100,grid:{color:"#2a2520"},ticks:{callback:v=>v+" %"}}},
+     plugins:{tooltip:{callbacks:{title:i=>fmtFY(i[0].label),label:i=>i.datasetIndex?"mediana (media 7 noches): "+nf(i.raw,1)+" %":"lectura más baja: "+nf(i.raw)+" %"}}}},plugins:[linea(95,C.mint),linea(90,C.rose)]});
+   const R=D.slice(-91,-1).filter(x=>x.spo2Min!=null);
+   if(R.length>=10){const b=R.filter(x=>x.spo2Bajo>0).length;const share=b/R.length;
+     $("#f-sueno").insertAdjacentHTML("beforeend",`<div class="find" style="--c:${share>.2?C.rose:C.sky}"><span class="tag">Oxígeno nocturno · 90 días</span><h4>${b} de ${R.length} noches con alguna lectura bajo 90 %</h4><p>Lectura más baja promedio: <b>${nf(avg(R,"spo2Min"),1)} %</b>; mediana de la noche: <b>${nf(avg(R,"spo2Med"),1)} %</b>. ${share>.2?"Bajas frecuentes junto con dormir poco o roncar justifican comentarlo con tu médico, que puede evaluar si hay apnea del sueño.":"Lo normal durante el sueño es mantenerse sobre 90 %."}</p></div>`)}}
+
   pasos(90);
   /* --- pestañas --- */
-  const TABS=["movimiento","sueno","cuerpo","meses"];
-  function verTab(t,scroll){if(!TABS.includes(t))t="movimiento";
+  const TABS=["semana","movimiento","entreno","sueno","cuerpo","meses"];
+  function verTab(t,scroll){if(!TABS.includes(t))t="semana";
     document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
     TABS.forEach(x=>$("#t-"+x).classList.toggle("on",x===t));
     Object.values(charts).forEach(c=>c&&c.resize&&c.resize());
@@ -380,7 +534,7 @@ function pintar(d){
     if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
     if(scroll){const y=$("#tabs").getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y})}}
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>verTab(b.dataset.t,true));
-  verTab(location.hash.slice(1)||store.get("salud_tab")||"movimiento",false);
+  verTab(location.hash.slice(1)||"semana",false);
 }
 function linea(v,col){return{id:"l"+v,afterDatasetsDraw(ch){const{ctx,chartArea:a,scales:{y}}=ch;const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.save();ctx.strokeStyle=col;ctx.setLineDash([5,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.restore()}}}
 </script>
